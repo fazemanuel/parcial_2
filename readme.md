@@ -12,7 +12,7 @@ Examen práctico sobre **Trees**, **Balanced Trees** y **Heaps**. Los ejercicios
 - **Código:** la solución de cada ejercicio está en este repositorio.
 - **Informe:** cálculo de la complejidad computacional de los dos ejercicios (`Informe_complejidad.docx`).
 - **Videos:** resolución de los ejercicios explicada paso a paso, grabada en Drive:
-  https://miro.com/app/board/uXjVEGN3cOM=/?share_link_id=844638277497
+  https://drive.google.com/drive/folders/13ULmn95zzLid260ADKODBz4mAib_BVOT?usp=drive_link
 - **Punto 1 del examen:** las soluciones están en Miro:
   https://miro.com/app/board/uXjVEGN3cOM=/?share_link_id=359014099742
 
