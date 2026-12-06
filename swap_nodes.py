@@ -1,60 +1,87 @@
-"""HackerRank - Swap Nodes [Algo] (Trees).
+#!/bin/python3
 
-https://www.hackerrank.com/challenges/swap-nodes-algo/problem
-"""
+import os
 import sys
-
-
-def inorder(izq, der):
-    """Recorrido inorden iterativo desde la raiz (nodo 1). O(n)."""
-    resultado = []
-    pila = []
-    nodo = 1
-    while pila or nodo != -1:
-        while nodo != -1:              # bajar por la izquierda
-            pila.append(nodo)
-            nodo = izq[nodo]
-        nodo = pila.pop()
-        resultado.append(nodo)         # visitar
-        nodo = der[nodo]               # pasar a la derecha
-    return resultado
-
+from collections import deque
+sys.setrecursionlimit(10000)
+#
+# Complete the swapNodes function below.
+#
+# create node class
+class Node:
+    # constructor
+    def __init__(self, val):
+        self.info = val
+        self.left = None
+        self.right = None
 
 def swapNodes(indexes, queries):
-    n = len(indexes)
-    izq = [-1] * (n + 1)
-    der = [-1] * (n + 1)
-    for i, (a, b) in enumerate(indexes, start=1):      # O(n)
-        izq[i], der[i] = a, b
 
-    # Profundidad de cada nodo (la raiz es 1). Los intercambios no la cambian.
-    profundidad = [0] * (n + 1)
-    profundidad[1] = 1
-    orden = [1]
-    for nodo in orden:                                 # BFS, O(n)
-        for hijo in (izq[nodo], der[nodo]):
-            if hijo != -1:
-                profundidad[hijo] = profundidad[nodo] + 1
-                orden.append(hijo)
+    def create(root, indexes):
+        q = deque([root])
+        # traverse the indexes
+        for x,y in indexes:
+            temp = q.popleft()
 
-    respuestas = []
-    for k in queries:                                  # t consultas
-        for nodo in range(1, n + 1):                   # O(n)
-            if profundidad[nodo] % k == 0:
-                izq[nodo], der[nodo] = der[nodo], izq[nodo]
-        respuestas.append(inorder(izq, der))           # O(n)
-    return respuestas
+            # left child
+            if x != -1:
+                temp.left = Node(x)
+                q.append(temp.left)
 
+            # right child
+            if y != -1:
+                temp.right = Node(y)
+                q.append(temp.right)
 
-def main():
-    datos = iter(map(int, sys.stdin.read().split()))
-    n = next(datos)
-    indexes = [(next(datos), next(datos)) for _ in range(n)]
-    t = next(datos)
-    queries = [next(datos) for _ in range(t)]
-    for fila in swapNodes(indexes, queries):
-        print(*fila)
+        return root
 
+    # swap operation of the tree
+    def swap(root, k, level, l):
+        if root:
+            if level%k == 0:
+                # swap the nodes
+                root.left, root.right = root.right, root.left
 
-if __name__ == "__main__":
-    main()
+            # inorder traversal
+            swap(root.left, k, level+1, l)
+            l.append(root.info)
+            swap(root.right, k, level+1, l)
+
+    # create root node
+    root = Node(1)
+    # create the tree from indexes
+    root = create(root, indexes)
+
+    result = []
+    # process the queries
+    for k in queries:
+        l = []
+        swap(root, k, 1, l)
+        result.append(l)
+
+    return result
+
+if __name__ == '__main__':
+    fptr = open(os.environ['OUTPUT_PATH'], 'w')
+
+    n = int(input().strip())
+
+    indexes = []
+
+    for _ in range(n):
+        indexes.append(list(map(int, input().rstrip().split())))
+
+    queries_count = int(input().strip())
+
+    queries = []
+
+    for _ in range(queries_count):
+        queries_item = int(input().strip())
+        queries.append(queries_item)
+
+    result = swapNodes(indexes, queries)
+
+    fptr.write('\n'.join([' '.join(map(str, x)) for x in result]))
+    fptr.write('\n')
+
+    fptr.close()
